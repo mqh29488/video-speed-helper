@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "视频倍速快进助手",
-  "version": "1.0.0",
-  "description": "按住加速键三倍速播放、松开恢复，并支持可自定义秒数的快进；适用于所有视频网站。",
+  "version": "1.1.0",
+  "description": "按住加速键三倍速播放、松开恢复，支持自定义秒数快进、右键后退、中键暂停/播放；适用于所有视频网站。",
   "permissions": ["storage"],
   "content_scripts": [
     {

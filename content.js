@@ -3,7 +3,8 @@
  *   键盘：默认「右方向键」——短按快进 N 秒；按住 >=250ms 进入加速，松开恢复原倍速。
  *         加速键与快进键可设为同一个键。
  *   鼠标（默认开启，可关闭）：在视频画面内任意位置——
- *         按住左键 = 加速，松开恢复；轻点左键 = 快进 N 秒；点击右键 = 后退 N 秒。
+ *         按住左键 = 加速，松开恢复；轻点左键 = 快进 N 秒；
+ *         点击右键 = 后退 N 秒；点击中键(滚轮) = 暂停 / 播放。
  * 适用于所有使用 HTML5 <video> 的视频网站。
  */
 (() => {
@@ -28,6 +29,7 @@
   let mouseState = null;     // 鼠标左键状态 { video, startX, startY, longFired, wasPaused, timer }
   let suppressClickUntil = 0;       // 手势处理后抑制原生 click/dblclick 的时间戳
   let suppressContextMenuUntil = 0; // 右键后退后抑制原生右键菜单的时间戳
+  let suppressAuxUntil = 0;         // 中键点击后抑制原生 auxclick 的时间戳
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -188,6 +190,19 @@
     setTimeout(tryPlay, 250);
   }
 
+  // 切换播放 / 暂停
+  function togglePlay(video) {
+    if (!video) return;
+    try {
+      if (video.paused || video.ended) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+
   // ---------------- 键盘 ----------------
   function onKeyDown(e) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -265,6 +280,16 @@
       return;
     }
 
+    // 鼠标中键（点击滚轮）：暂停 / 播放切换
+    if (e.button === 1) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      togglePlay(video);
+      suppressClickUntil = Date.now() + 400; // 抑制随后的 click
+      suppressAuxUntil = Date.now() + 400;   // 抑制中键 auxclick 默认行为
+      return;
+    }
+
     // 仅处理鼠标左键：按住 = 加速，轻点 = 快进
     if (e.button !== 0) return;
     if (mouseState) return;
@@ -326,6 +351,13 @@
     }
   }
 
+  function suppressAuxClick(e) {
+    if (Date.now() < suppressAuxUntil && videoAt(e.clientX, e.clientY)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }
+
   function resetAll() {
     if (keyState) { clearTimeout(keyState.timer); keyState = null; }
     if (mouseState) { clearTimeout(mouseState.timer); mouseState = null; }
@@ -339,6 +371,7 @@
   window.addEventListener('click', suppressIfNeeded, true);
   window.addEventListener('dblclick', suppressIfNeeded, true);
   window.addEventListener('contextmenu', suppressContextMenu, true);
+  window.addEventListener('auxclick', suppressAuxClick, true);
 
   window.addEventListener('blur', resetAll);
   document.addEventListener('visibilitychange', () => {
