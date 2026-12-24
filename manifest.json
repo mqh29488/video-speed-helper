@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "视频倍速快进助手",
+  "version": "1.0.0",
+  "description": "按住加速键三倍速播放、松开恢复，并支持可自定义秒数的快进；适用于所有视频网站。",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "视频倍速快进助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

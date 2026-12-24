@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视频倍速快进助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <h1>⚡ 视频倍速快进助手</h1>
+  </div>
+
+  <form id="settings" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="speedValue">加速倍速</label>
+      <div class="input-wrap">
+        <input type="number" id="speedValue" min="1" max="16" step="any" />
+        <span class="unit">x</span>
+      </div>
+      <p class="hint">长按加速时播放的倍速（1~16，可填小数）</p>
+    </div>
+
+    <div class="field">
+      <label for="seekSeconds">快进/快退秒数</label>
+      <div class="input-wrap">
+        <input type="number" id="seekSeconds" min="0.1" max="3600" step="any" />
+        <span class="unit">秒</span>
+      </div>
+      <p class="hint">短按快捷键、轻点左键快进、点击右键后退的秒数</p>
+    </div>
+
+    <div class="field">
+      <label for="speedKey">加速键（长按加速）</label>
+      <input type="text" id="speedKey" class="key-input" readonly placeholder="点击后按下按键" />
+      <p class="hint">按住此键进入加速，松开恢复正常倍速</p>
+    </div>
+
+    <div class="field">
+      <label for="seekKey">快进键（短按快进）</label>
+      <input type="text" id="seekKey" class="key-input" readonly placeholder="点击后按下按键" />
+      <p class="hint">轻点此键快进指定秒数；可与加速键设为同一个键（默认右方向键 →）</p>
+    </div>
+
+    <div class="field toggle-field">
+      <label class="switch">
+        <input type="checkbox" id="mouseGesture" />
+        <span class="slider"></span>
+      </label>
+      <div class="toggle-text">
+        <span class="toggle-title">鼠标手势（左键/右键）</span>
+        <p class="hint">按住左键=加速；轻点左键=快进；点击右键=后退</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" id="saveBtn">保存设置</button>
+      <button type="button" id="resetBtn">恢复默认</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </form>
+
+  <script src="popup.js"></script>
+</body>
+</html>
