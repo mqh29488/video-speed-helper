@@ -182,9 +182,34 @@ video-speed-helper/
   </a>
 </div>
 
-## 📄 免责声明
+## 📜 许可与第三方资源声明
 
-本项目仅供**学习与个人交流**使用。请遵守所访问视频网站的服务条款与相关法律法规，请勿用于任何商业或侵权用途。
+### 代码原创性
+本项目（`manifest.json` / `content.js` / `popup.html` / `popup.css` / `popup.js` / `icons`）均为**从零编写的原创实现**，未复制、未修改任何第三方项目的源代码，也未引入任何 npm/第三方 JS 库或 CDN 脚本。其依赖的仅为浏览器 / Web 标准能力：
+
+- HTML5 `<video>` 的 `HTMLMediaElement` 接口（如 `playbackRate`、`currentTime`）—— W3C / WHATWG 开放标准；
+- Chrome 扩展 **Manifest V3** 与 `chrome.storage` API —— Chrome 官方开放接口；
+- 标准 DOM 事件模型。
+
+> 因此本项目**不包含 GPL / AGPL 等具有传染性的许可证代码**，也不存在第三方代码的版权或授权冲突。
+> 本仓库目前**未附带正式 LICENSE 文件**；如你希望正式开源分发，建议补充一份（如 MIT）。
+
+### README 视觉元素来源（资源引用，非代码引用）
+README 中的动态横幅、徽章与图表均通过图片 URL **远程引用第三方服务**实时渲染，本项目**未拷贝其源码**，相关版权与许可归各自项目所有：
+
+| 元素 | 服务 | 项目 / 许可 |
+|:---|:---|:---|
+| 波浪横幅 | capsule-render | [kyechan99/capsule-render](https://github.com/kyechan99/capsule-render)（MIT） |
+| 打字动画 | readme-typing-svg | [DenverCoder1/readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg)（MIT） |
+| 各种徽章 | shields.io | [badges/shields](https://github.com/badges/shields)（CC0-1.0） |
+| 访问量计数 | github-profile-views-counter | [antonkomarev/github-profile-views-counter](https://github.com/antonkomarev/github-profile-views-counter)（MIT） |
+| Star 趋势图 | star-history | [bytebase/star-history](https://github.com/bytebase/star-history) |
+
+### 商标声明
+文中提及的 YouTube、Bilibili、腾讯视频、爱奇艺、优酷、抖音等名称与商标，均归其各自所有者。本项目与上述平台**无任何隶属或背书关系**，提及仅为说明兼容范围。
+
+### 免责声明
+本项目仅供**学习与个人交流**使用。加速 / 快进会改变视频播放行为，可能不符合部分视频网站的服务条款（ToS）。请自行评估并遵守所访问网站的用户协议与所在地法律法规，请勿用于商业用途、绕过付费 / 广告或其他侵权用途；使用本项目产生的一切后果由使用者自行承担。
 
 <div align="center">
 
